@@ -7,5 +7,10 @@
   "photo": "",
   "cadrage": "center 10%",
   "heure": "",
-  "date": "15 DÉC. 2026"
+  "date": "15 DÉC. 2026",
+  "couleurs": {
+    "fond": "#006239",
+    "accent": "#FABC0C",
+    "note": "Vert et or du drapeau de l'Union africaine, variante ponctuelle du gabarit actu"
+  }
 }
