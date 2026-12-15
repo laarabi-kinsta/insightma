@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-14",
+  "date_longue": "Lundi 14 décembre 2026",
+  "verbe": "reprend",
+  "variation": 1.15,
+  "masi": 16371.58,
+  "hausses": 31,
+  "baisses": 24,
+  "inchanges": 10,
+  "titre_poids": "Ont le plus contribué",
+  "poids": [["Holcim Maroc", 6.53], ["Maroc Telecom", 2.98], ["Attijariwafa Bank", 1.33]],
+  "titre_extremes": "Plus fortes hausses",
+  "extremes": [["Holcim Maroc", 6.53], ["Compagnie Minière de Touissit", 3.70], ["TotalEnergies Marketing Maroc", 3.32], ["CIH Bank", 2.99]]
+}
