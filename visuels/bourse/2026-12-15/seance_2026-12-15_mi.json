@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-15",
+  "moment": "mi_seance",
+  "etiquette": "Mi-séance",
+  "date_longue": "Mardi 15 décembre 2026",
+  "heure": "12 h 30",
+  "verbe": "recule de",
+  "variation": -0.90,
+  "masi": 16224.67,
+  "hausses": 12,
+  "baisses": 42,
+  "inchanges": 7,
+  "titre_poids": "Les plus échangées",
+  "poids": [["Attijariwafa Bank", -0.87, 23835000], ["Label Vie Groupe", 0.00, 19895000], ["Maroc Telecom", -0.58, 17391000]],
+  "titre_extremes": "Plus fortes baisses",
+  "extremes": [["Stokvis Nord Afrique", -4.64], ["Compagnie Minière de Touissit", -3.54], ["Alliances Développement Immobilier", -3.31], ["Résidences Dar Saada", -3.18]],
+  "pied": "Données : Bourse de Casablanca · relevé de 12 h 30"
+}
