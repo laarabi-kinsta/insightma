@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-16",
+  "date_longue": "Mercredi 16 décembre 2026",
+  "verbe": "recule de",
+  "variation": -0.65,
+  "masi": 16119.59,
+  "hausses": 21,
+  "baisses": 34,
+  "inchanges": 9,
+  "titre_poids": "Ont le plus pesé",
+  "poids": [["Managem", -4.17], ["Maroc Telecom", -1.09], ["Holcim Maroc", -2.11]],
+  "titre_extremes": "Plus fortes baisses",
+  "extremes": [["Managem", -4.17], ["Stokvis Nord Afrique", -3.15], ["STROC Industrie", -2.48], ["Cash Plus", -2.33]]
+}
