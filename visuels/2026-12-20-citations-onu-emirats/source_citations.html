@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Citation face à citation · le1.ma</title>
+<style>
+@font-face{font-family:'Work Sans';src:url('{{POLICE}}') format('truetype');font-weight:100 900;font-style:normal}
+:root{--rouge:#EC3535;--fond:#111111;--encre:#FFFFFF;--fil:#2E2E2E;--gris:#9A9A9A;--clair:#E6E6E6}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px}
+body{background:var(--fond);overflow:hidden;position:relative;font-family:'Work Sans',sans-serif;color:var(--encre)}
+
+/* ---- deux portraits, coupés en diagonale (signature Diagonale) ---- */
+.haut{position:absolute;inset:0 0 auto 0;height:700px;display:flex;gap:6px;background:var(--fond);clip-path:polygon(0 0,100% 0,100% 600px,0 700px)}
+.ph{flex:1;background-size:cover;background-repeat:no-repeat;filter:grayscale(.2) contrast(1.08)}
+.ph.g{background-image:url('{{ABDULLA}}');background-position:center top}
+.ph.d{background-image:url('{{HAIGH}}');background-position:30% top}
+
+/* ---- symbole le1 + « 10 ans » sur la diagonale ---- */
+.tri{position:absolute;left:-5px;top:536px;height:222px}
+.age{position:absolute;left:122px;top:707px;text-align:center}
+.age .n{font-weight:800;font-size:34px;line-height:1;letter-spacing:-.02em}
+.age .l{height:2px;background:var(--rouge);margin:5px 0 4px}
+.age .a{color:var(--rouge);font-weight:700;font-size:11px;letter-spacing:.4em;padding-left:.4em}
+
+/* ---- rubrique + contexte ---- */
+.rub{position:absolute;left:236px;top:704px;color:var(--rouge);font-weight:700;font-size:24px;letter-spacing:.18em;text-transform:uppercase}
+.ctx{position:absolute;left:236px;right:84px;top:744px;font-weight:300;font-size:19px;line-height:1.55;letter-spacing:.16em;text-transform:uppercase;color:var(--clair)}
+.ctx b{font-weight:700;color:var(--encre)}
+
+/* ---- citations face à face ---- */
+.cits{position:absolute;left:84px;right:84px;top:842px;bottom:128px;display:flex}
+.cit{flex:1;display:flex;flex-direction:column}
+.cit + .cit{border-left:1px solid var(--fil);padding-left:40px}
+.cit:first-child{padding-right:40px}
+.gu{font-weight:800;font-size:96px;line-height:.62;color:var(--rouge);height:46px;letter-spacing:-.04em}
+.q{margin-top:14px;font-weight:600;font-size:31px;line-height:1.2;letter-spacing:-.005em;text-wrap:pretty}
+.q em{font-style:normal;color:var(--rouge)}
+.nw{white-space:nowrap}
+.qui{margin-top:auto;padding-top:20px}
+.qui .t{width:44px;height:3px;background:var(--rouge);margin-bottom:14px}
+.qui .nom{font-weight:800;font-size:25px;line-height:1.1}
+.qui .role{font-weight:400;font-size:19px;color:var(--clair);margin-top:4px}
+.qui .src{font-weight:400;font-size:16px;color:var(--gris);margin-top:6px;letter-spacing:.02em}
+
+/* ---- pied (comme le gabarit Diagonale) ---- */
+.pied{position:absolute;left:84px;right:84px;bottom:50px;display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--fil);padding-top:22px;color:var(--clair)}
+.pied .g{font-weight:300;font-size:22px;letter-spacing:.01em}.pied .g b{font-weight:700}
+.pied .d{font-size:22px;letter-spacing:.08em}.pied .d b{font-weight:700;letter-spacing:.02em}
+</style></head><body>
+
+<div class="haut"><div class="ph g"></div><div class="ph d"></div></div>
+<img class="tri" src="{{MR}}" alt="le1">
+<div class="age"><div class="n">10</div><div class="l"></div><div class="a">ANS</div></div>
+
+<div class="rub">Diplomatie</div>
+<div class="ctx" id="ctx">Le Royaume-Uni bloque <b>Lana Nusseibeh</b>, candidate des Émirats au secrétariat général de l’ONU</div>
+
+<div class="cits" id="cits">
+  <div class="cit">
+    <div class="gu">«</div>
+    <div class="q"><em>Honte à toi</em>, <span class="nw">Grande-Bretagne</span>, d’avoir bloqué la candidate des Émirats au poste de secrétaire général de l’ONU</div>
+    <div class="qui"><div class="t"></div><div class="nom">Abdulkhaleq Abdulla</div><div class="role">Universitaire émirati</div><div class="src">Sur X, @Abdulkhaleq_UAE</div></div>
+  </div>
+  <div class="cit">
+    <div class="gu">«</div>
+    <div class="q">Honte à la <span class="nw">Grande-Bretagne</span>&#8239;? Non, c’est <em>tout à son honneur</em> d’avoir tenu tête au régime émirati</div>
+    <div class="qui"><div class="t"></div><div class="nom">David Haigh</div><div class="role">Avocat britannique des droits humains</div><div class="src">Sur X, @haighdavid</div></div>
+  </div>
+</div>
+
+<div class="pied"><div class="g">Source : <b>X</b>, 20 décembre 2026</div><div class="d"><b>le1.ma</b>&nbsp;&nbsp;·&nbsp;&nbsp;20 DÉC. 2026</div></div>
+</body></html>
