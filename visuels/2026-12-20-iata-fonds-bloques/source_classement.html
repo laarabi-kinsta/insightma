@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Fonds bloqués des compagnies aériennes · le1.ma</title>
+<style>
+@font-face{font-family:'Work Sans';src:url('{{POLICE}}') format('truetype');font-weight:100 900;font-style:normal}
+:root{--rouge:#EC3535;--fond:#111111;--encre:#FFFFFF;--fil:#2E2E2E;--gris:#9A9A9A;--clair:#E6E6E6}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px}
+body{background:var(--fond);overflow:hidden;position:relative;font-family:'Work Sans',sans-serif;color:var(--encre);font-feature-settings:"tnum" 1,"lnum" 1}
+
+/* ---- haut rouge, coupé en diagonale (signature Diagonale) ---- */
+.haut{position:absolute;inset:0 0 auto 0;height:480px;background:var(--rouge);clip-path:polygon(0 0,100% 0,100% 384px,0 480px);overflow:hidden}
+.wm{position:absolute;right:-100px;top:-60px;height:600px;opacity:.16}
+.rub{position:absolute;left:84px;top:72px;color:var(--fond);font-weight:700;font-size:26px;letter-spacing:.18em;text-transform:uppercase}
+.titre{position:absolute;left:84px;right:84px;top:122px;font-weight:900;font-size:58px;line-height:.98;letter-spacing:-.025em;text-transform:uppercase;color:var(--encre);text-wrap:balance}
+.titre em{font-style:normal;color:var(--fond)}
+
+/* ---- symbole le1 + « 10 ans » posés sur la diagonale ---- */
+.tri{position:absolute;left:-5px;top:316px;height:222px}
+.age{position:absolute;left:122px;top:487px;text-align:center}
+.age .n{font-weight:800;font-size:34px;line-height:1;letter-spacing:-.02em}
+.age .l{height:2px;background:var(--rouge);margin:5px 0 4px}
+.age .a{color:var(--rouge);font-weight:700;font-size:11px;letter-spacing:.4em;padding-left:.4em}
+
+/* ---- ligne fine en capitales espacées sous le titre ---- */
+.sous{position:absolute;left:236px;right:84px;top:500px;font-weight:300;font-size:20px;line-height:1.55;letter-spacing:.2em;text-transform:uppercase;color:var(--clair)}
+.sous b{font-weight:700;color:var(--encre)}
+
+/* ---- classement ---- */
+.cl{position:absolute;left:84px;right:84px;top:600px}
+.ent{display:flex;justify-content:space-between;align-items:baseline;height:46px;border-bottom:1px solid var(--fil);color:var(--gris);font-weight:600;font-size:16px;letter-spacing:.2em;text-transform:uppercase}
+.ent b{color:var(--encre);font-weight:800;font-size:22px;letter-spacing:.02em;margin-left:8px}
+.l{display:flex;align-items:center;height:57px;border-bottom:1px solid var(--fil);padding:0 14px 0 0}
+.l .r{width:44px;text-align:center;color:var(--gris);font-weight:600;font-size:20px}
+.l .dr{width:36px;height:36px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.85);overflow:hidden}
+.l .dr img{width:100%;height:100%;display:block}
+.l .dr.cfa{background:#2A2A2A;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;letter-spacing:.04em;color:var(--clair);box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
+.l .n{width:262px;padding-left:14px;font-weight:400;font-size:24px;color:var(--clair);white-space:nowrap}
+.l .n small{font-size:16px;color:var(--gris);margin-left:5px}
+.l .b{flex:1;height:12px;border-radius:6px;background:#232323;overflow:hidden;margin:0 20px 0 18px}
+.l .b i{display:block;height:100%;border-radius:6px;background:rgba(255,255,255,.55)}
+.l .v{width:104px;text-align:right;font-weight:700;font-size:26px;white-space:nowrap}
+.l .v span{font-size:.7em;font-weight:600;margin-left:2px}
+.l.top{background:rgba(236,53,53,.13)}
+.l.top .r{color:var(--rouge);font-weight:800}
+.l.top .n{font-weight:800;color:var(--encre)}
+.l.top .b i{background:var(--rouge)}
+.l.top .v{color:var(--rouge);font-weight:800;font-size:30px}
+
+/* ---- pied (comme le gabarit Diagonale) ---- */
+.pied{position:absolute;left:84px;right:84px;bottom:50px;display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--fil);padding-top:22px;color:var(--clair)}
+.pied .g{font-weight:300;font-size:22px;letter-spacing:.01em}.pied .g b{font-weight:700}
+.pied .d{font-size:22px;letter-spacing:.08em}.pied .d b{font-weight:700;letter-spacing:.02em}
+</style></head><body>
+
+<div class="haut"><img class="wm" src="{{WM}}" alt=""></div>
+<div class="rub">Transport aérien</div>
+<h1 class="titre" id="titre"><em>L’Algérie</em>, <em>premier</em> pays au monde à bloquer les fonds des compagnies aériennes</h1>
+
+<img class="tri" src="{{MW}}" alt="le1">
+<div class="age"><div class="n">10</div><div class="l"></div><div class="a">ANS</div></div>
+
+<div class="sous" id="sous"><b>144&#8239;M$</b> bloqués à fin octobre 2026, soit <b>20,1&#8239;%</b> du total mondial</div>
+
+<div class="cl" id="cl">
+  <div class="ent"><span>Fonds bloqués, fin octobre 2026</span><span>Total mondial<b>716&#8239;M$</b></span></div>
+  {{LIGNES}}
+</div>
+
+<div class="pied"><div class="g">Source : <b>IATA</b>, 9 décembre 2026</div><div class="d"><b>le1.ma</b>&nbsp;&nbsp;·&nbsp;&nbsp;20 DÉC. 2026</div></div>
+</body></html>
