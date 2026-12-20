@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Visuel le1 : classement IATA des fonds bloqués (fin octobre 2026), rendu PNG 1080x1350 avec Chrome."""
-import base64, json
+import base64, json, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -37,33 +37,37 @@ for i, (code, nom, sous, v) in enumerate(PAYS, 1):
                   f'<span class="b"><i style="width:{w}%"></i></span><span class="v">{v}<span>&#8239;M$</span></span></div>')
 
 marques = json.loads((ICI / "marques.json").read_text())
-html = (ICI / "classement.html").read_text(encoding="utf-8")
-for k, val in {"{{POLICE}}": b64(POLICE, "font/ttf"), "{{WM}}": marques["wm"], "{{MW}}": marques["mw"],
-               "{{LIGNES}}": "\n  ".join(lignes)}.items():
-    assert k in html, k
-    html = html.replace(k, val)
-out_html = ICI / f"{NOM}.html"
-out_html.write_text(html, encoding="utf-8")
+THEMES = sys.argv[1:] or ["noir"]
+for theme in THEMES:
+  suffixe = "" if theme == "noir" else f"_fond-{theme}"
+  html = (ICI / "classement.html").read_text(encoding="utf-8")
+  for k, val in {"{{POLICE}}": b64(POLICE, "font/ttf"), "{{WM}}": marques["wm"], "{{MW}}": marques["mw"],
+                 "{{LIGNES}}": "\n  ".join(lignes), "{{THEME}}": theme}.items():
+      assert k in html, k
+      html = html.replace(k, val)
+  out_html = ICI / f"{NOM}{suffixe}.html"
+  out_html.write_text(html, encoding="utf-8")
 
-with sync_playwright() as p:
-    nav = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
-    page = nav.new_page(viewport={"width": 1080, "height": 1350}, device_scale_factor=1)
-    erreurs = []
-    page.on("pageerror", lambda e: erreurs.append(str(e)))
-    page.goto(out_html.as_uri(), wait_until="load")
-    page.evaluate("document.fonts.ready")
-    page.wait_for_timeout(300)
-    infos = page.evaluate("""() => {
-      const r = el => el.getBoundingClientRect();
-      const t = r(document.getElementById('titre')), cl = r(document.getElementById('cl'));
-      const pied = r(document.querySelector('.pied')), tri = r(document.querySelector('.tri'));
-      const noms = [...document.querySelectorAll('.l .n')].map(e => e.scrollWidth > e.clientWidth);
-      return {police: document.fonts.check('900 58px "Work Sans"'), titre_bas: Math.round(t.bottom),
-        tri_haut: Math.round(tri.top), lignes_titre: Math.round(t.height / (58*0.98)),
-        sous_bas: Math.round(r(document.getElementById('sous')).bottom),
-        cl_bas: Math.round(cl.bottom), pied_haut: Math.round(pied.top), nom_coupe: noms.some(Boolean)};
-    }""")
-    page.screenshot(path=str(ICI / f"{NOM}.png"))
-    nav.close()
-infos["erreurs_js"] = erreurs
-print(json.dumps(infos))
+  with sync_playwright() as p:
+      nav = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+      page = nav.new_page(viewport={"width": 1080, "height": 1350}, device_scale_factor=1)
+      erreurs = []
+      page.on("pageerror", lambda e: erreurs.append(str(e)))
+      page.goto(out_html.as_uri(), wait_until="load")
+      page.evaluate("document.fonts.ready")
+      page.wait_for_timeout(300)
+      infos = page.evaluate("""() => {
+        const r = el => el.getBoundingClientRect();
+        const t = r(document.getElementById('titre')), cl = r(document.getElementById('cl'));
+        const pied = r(document.querySelector('.pied')), tri = r(document.querySelector('.tri'));
+        const noms = [...document.querySelectorAll('.l .n')].map(e => e.scrollWidth > e.clientWidth);
+        return {police: document.fonts.check('900 58px "Work Sans"'), titre_bas: Math.round(t.bottom),
+          tri_haut: Math.round(tri.top), lignes_titre: Math.round(t.height / (58*0.98)),
+          sous_bas: Math.round(r(document.getElementById('sous')).bottom),
+          cl_bas: Math.round(cl.bottom), pied_haut: Math.round(pied.top), nom_coupe: noms.some(Boolean)};
+      }""")
+      page.screenshot(path=str(ICI / f"{NOM}{suffixe}.png"))
+      nav.close()
+  infos["erreurs_js"] = erreurs
+  infos["theme"] = theme
+  print(json.dumps(infos))
